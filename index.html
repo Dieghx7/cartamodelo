@@ -1,0 +1,144 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<title>Para Ti ❤️</title>
+
+<style>
+body {
+  margin: 0;
+  font-family: 'Segoe UI', sans-serif;
+  background: linear-gradient(135deg, #ff758c, #ff7eb3);
+  color: white;
+  overflow-x: hidden;
+}
+
+/* layout */
+.main {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  min-height: 100vh;
+}
+
+.left {
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  padding: 60px;
+}
+
+.left h1 {
+  font-size: 60px;
+}
+
+.left p {
+  font-size: 20px;
+  margin-top: 20px;
+}
+
+button {
+  margin-top: 15px;
+  padding: 12px 25px;
+  border: none;
+  border-radius: 25px;
+  background: white;
+  color: #ff4d6d;
+  cursor: pointer;
+  transition: 0.3s;
+}
+
+button:hover {
+  transform: scale(1.1);
+}
+
+.right {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+}
+
+.card {
+  background: rgba(255,255,255,0.15);
+  backdrop-filter: blur(10px);
+  padding: 30px;
+  border-radius: 25px;
+  width: 320px;
+  text-align: center;
+}
+
+.card img {
+  width: 100%;
+  border-radius: 15px;
+}
+
+/* corazones suaves */
+.heart {
+  position: fixed;
+  bottom: -20px;
+  color: rgba(255,255,255,0.6);
+  animation: floatUp 6s linear forwards;
+}
+
+@keyframes floatUp {
+  0% { transform: translateY(0); opacity: 1; }
+  100% { transform: translateY(-100vh); opacity: 0; }
+}
+
+/* responsive */
+@media(max-width: 768px){
+  .main {
+    grid-template-columns: 1fr;
+  }
+  .left {
+    padding: 30px;
+    text-align: center;
+  }
+  .left h1 {
+    font-size: 40px;
+  }
+}
+</style>
+</head>
+
+<body>
+
+<div class="main">
+
+<div class="left">
+  <h1>Para ti ❤️</h1>
+
+  <p>
+    Desde que llegaste a mi vida todo es mejor 💕  
+    Esto es solo una pequeña sorpresa para ti...
+  </p>
+
+  <button onclick="irSorpresa()">Abrir sorpresa 🎁</button>
+</div>
+
+<div class="right">
+  <div class="card">
+    <img src="https://i.pinimg.com/736x/b4/5b/d9/b45bd9709873ff0a16f6043b74f9e9a0.jpg">
+    <p>Nuestro recuerdo ❤️</p>
+  </div>
+</div>
+
+</div>
+
+<script>
+function irSorpresa(){
+  window.location.href = "sorpresa.html";
+}
+
+/* corazones fondo */
+setInterval(()=>{
+  const h = document.createElement("div");
+  h.classList.add("heart");
+  h.innerText="❤️";
+  h.style.left=Math.random()*100+"vw";
+  document.body.appendChild(h);
+  setTimeout(()=>h.remove(),6000);
+},500);
+</script>
+
+</body>
+</html>

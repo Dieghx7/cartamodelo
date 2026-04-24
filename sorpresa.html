@@ -1,0 +1,280 @@
+<!DOCTYPE html>
+<html>
+<head>
+<meta charset="UTF-8">
+<title>Sorpresa</title>
+
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@500&family=Montserrat:wght@300;500&display=swap" rel="stylesheet">
+
+<style>
+body{
+  margin:0;
+  overflow:hidden;
+  font-family: 'Montserrat', sans-serif;
+  height:100vh;
+  background: linear-gradient(135deg, #ff4d6d, #ff99ac);
+  display:flex;
+  justify-content:center;
+  align-items:center;
+  flex-direction:column;
+  color:white;
+}
+
+body::before{
+  content:"";
+  position:absolute;
+  width:200%;
+  height:200%;
+  background: radial-gradient(circle, rgba(255,255,255,0.12), transparent);
+  animation:fondo 12s linear infinite;
+}
+
+@keyframes fondo{
+  0%{transform:translate(-30%,-30%);}
+  50%{transform:translate(-10%,-10%);}
+  100%{transform:translate(-30%,-30%);}
+}
+
+h1{
+  font-family: 'Playfair Display', serif;
+  font-size: 44px;
+}
+
+svg{
+  width:320px;
+  cursor:pointer;
+  z-index:2;
+  transition:0.3s;
+}
+
+#linea{
+  fill:none;
+  stroke:white;
+  stroke-width:2.5;
+  stroke-dasharray:500;
+  stroke-dashoffset:500;
+}
+
+#msg{
+  margin-top:20px;
+  font-size:24px;
+  min-height:40px;
+  text-align:center;
+}
+
+.heart{
+  position:absolute;
+  bottom:0;
+  animation:subir 6s linear forwards;
+}
+
+@keyframes subir{
+  100%{transform:translateY(-100vh);opacity:0;}
+}
+
+.spark{
+  position:absolute;
+  width:4px;
+  height:4px;
+  background:white;
+  border-radius:50%;
+}
+
+.foto{
+  position:absolute;
+  width:110px;
+  border-radius:15px;
+  cursor:grab;
+}
+</style>
+</head>
+
+<body>
+
+<h1>Para ti</h1>
+
+<svg id="corazon" viewBox="0 0 200 180">
+
+  <defs>
+    <clipPath id="clipCorazon">
+      <path d="M100 170 L20 80 
+       A40 40 0 1 1 100 50 
+       A40 40 0 1 1 180 80 Z"/>
+    </clipPath>
+  </defs>
+
+  <!-- relleno tipo barra -->
+  <rect id="rellenoBarra"
+        x="0" y="180"
+        width="200" height="0"
+        fill="#ff0000"
+        clip-path="url(#clipCorazon)"/>
+
+  <!-- borde -->
+  <path id="linea"
+    d="M100 170 L20 80 
+       A40 40 0 1 1 100 50 
+       A40 40 0 1 1 180 80 Z"/>
+</svg>
+
+<p id="msg"></p>
+
+<!-- fotos -->
+<img src="https://i.pinimg.com/736x/31/db/d4/31dbd474ddab0ec02d4eab1d272a6c6e.jpg" class="foto">
+<img src="https://i.pinimg.com/736x/4c/5a/64/4c5a64759b769a0cf8f2ad52bd93032b.jpg" class="foto">
+<img src="https://i.pinimg.com/736x/d6/6e/32/d66e320532342395c324734548967ff4.jpg" class="foto">
+<img src="https://i.pinimg.com/736x/38/0f/77/380f77adc04f6862af34633aedb8fa13.jpg" class="foto">
+
+<script>
+
+/* ❤️ animación línea */
+const linea = document.getElementById("linea");
+
+setTimeout(()=>{
+  linea.style.transition="2s";
+  linea.style.strokeDashoffset="0";
+},200);
+
+/* ❤️ MEDIDOR */
+let amor = 0;
+const corazon = document.getElementById("corazon");
+const barra = document.getElementById("rellenoBarra");
+const msg = document.getElementById("msg");
+
+corazon.addEventListener("click",()=>{
+
+  if(amor < 100){
+    amor += 10;
+    if(amor > 100) amor = 100;
+
+    let altura = (amor / 100) * 180;
+
+    barra.setAttribute("height", altura);
+    barra.setAttribute("y", 180 - altura);
+
+    // mensajes por nivel
+    if(amor <= 30){
+      msg.innerHTML = `Amor: ${amor}% 💔 <br> creo que no sientes mucho por mí...`;
+    } 
+    else if(amor <= 60){
+      msg.innerHTML = `Amor: ${amor}% 💔 <br> hay algo... pero no es suficiente...`;
+    }
+    else if(amor < 100){
+      msg.innerHTML = `Amor: ${amor}% 💔 <br> estás cerca... pero aún no es todo...`;
+    }
+
+    corazon.style.transform="scale(1.1)";
+    setTimeout(()=>corazon.style.transform="scale(1)",150);
+  }
+
+  if(amor === 100){
+    const rect = corazon.getBoundingClientRect();
+    const x = rect.left + rect.width/2;
+    const y = rect.top + rect.height/2;
+
+    explosion(x,y);
+    spark(x,y);
+
+    msg.innerHTML = "❤️ ahora sí… me amas completamente ❤️";
+  }
+
+});
+
+/* 💖 corazones */
+setInterval(()=>{
+  const h=document.createElement("div");
+  h.innerText="❤";
+  h.className="heart";
+  h.style.left=Math.random()*100+"vw";
+  document.body.appendChild(h);
+  setTimeout(()=>h.remove(),6000);
+},350);
+
+/* 💥 explosión */
+function explosion(x,y){
+  for(let i=0;i<20;i++){
+    const h=document.createElement("div");
+    h.innerText="❤";
+    h.style.position="absolute";
+    h.style.left=x+"px";
+    h.style.top=y+"px";
+
+    let dx=(Math.random()-0.5)*180;
+    let dy=(Math.random()-0.5)*180;
+
+    document.body.appendChild(h);
+
+    h.animate([
+      {transform:"translate(0,0)", opacity:1},
+      {transform:`translate(${dx}px, ${dy}px)`, opacity:0}
+    ],{duration:700});
+
+    setTimeout(()=>h.remove(),700);
+  }
+}
+
+/* ✨ partículas */
+function spark(x,y){
+  for(let i=0;i<8;i++){
+    const s=document.createElement("div");
+    s.className="spark";
+    s.style.left=x+"px";
+    s.style.top=y+"px";
+
+    let dx=(Math.random()-0.5)*80;
+    let dy=(Math.random()-0.5)*80;
+
+    document.body.appendChild(s);
+
+    s.animate([
+      {transform:"translate(0,0)", opacity:1},
+      {transform:`translate(${dx}px, ${dy}px)`, opacity:0}
+    ],{duration:500});
+
+    setTimeout(()=>s.remove(),500);
+  }
+}
+
+/* 🖼️ fotos */
+const fotos = document.querySelectorAll(".foto");
+
+fotos.forEach(foto=>{
+  let x = Math.random()*window.innerWidth;
+  let y = Math.random()*window.innerHeight;
+  let vx = (Math.random()-0.5)*0.4;
+  let vy = (Math.random()-0.5)*0.4;
+  let drag=false;
+
+  foto.style.left=x+"px";
+  foto.style.top=y+"px";
+
+  function mover(){
+    if(!drag){
+      x+=vx;
+      y+=vy;
+
+      if(x<0 || x>window.innerWidth-110) vx*=-1;
+      if(y<0 || y>window.innerHeight-110) vy*=-1;
+
+      foto.style.left=x+"px";
+      foto.style.top=y+"px";
+    }
+    requestAnimationFrame(mover);
+  }
+  mover();
+
+  foto.addEventListener("mousedown",()=>drag=true);
+  document.addEventListener("mouseup",()=>drag=false);
+
+  document.addEventListener("mousemove",(e)=>{
+    if(drag){
+      x=e.clientX-55;
+      y=e.clientY-55;
+    }
+  });
+});
+
+</script>
+
+</body>
+</html>
